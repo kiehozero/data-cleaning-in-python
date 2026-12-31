@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 
 size = 5
+# define the size of the DataFrame and create a sample DataFrame with random values
 df = pd.DataFrame({
     'time': pd.date_range('2021', freq='17s', periods=size),
     'name': ['cpu'] * size,
@@ -14,6 +15,7 @@ df
 # allows for schema definition and validation of the DataFrame
 import pyarrow as pa
 
+# pyarrow allows us to define a schema for the DataFrame and enforce it when writing to Parquet
 schema = pa.schema([
     ('time', pa.timestamp('ms')),
     ('name', pa.string()),
