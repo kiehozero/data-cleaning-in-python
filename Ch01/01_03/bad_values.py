@@ -18,12 +18,13 @@ df['name'].value_counts()
 pd.pivot(df, index='time', columns='name').plot(subplots=True)
 
 # %%
-# Identify bad CPU values based on a threshold
+# Identify bad CPU values based on a threshold, useful when you know the range of expected values
 df.query('name == "cpu" & (value < 0 | value > 100)')
 
 # %% 
 mem = df[df['name'] == 'mem']['value']
+# identifying the outliers in the memory usage based on the z-score
 z_score = (mem - mem.mean())/mem.std()
 bad_mem = mem[z_score.abs() > 2]
-# bad_mem
+# bad_mem, returning the rows in the original dataframe that correspond to these outliers
 df.loc[bad_mem.index]
