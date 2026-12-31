@@ -12,6 +12,7 @@ df
 null_mask = df.isnull().any(axis=1)
 df[null_mask]
 # %%
+# the tilde symbol (~) is used to negate the boolean mask
 plate_mask = ~df['plate'].str.match(r'^[0-9A-Z]{3,}', na=False)
 df[plate_mask]
 
