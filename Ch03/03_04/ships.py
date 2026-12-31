@@ -3,6 +3,10 @@ import pandas as pd
 
 df = pd.read_csv('ships.csv')
 df
+
+# Pandas has full documentation on working with missing data here:
+# https://pandas.pydata.org/docs/user_guide/missing_data.htmldf = pd.read_csv('ships.csv')
+
 # %%
 import pandera.pandas as pa
 import numpy as np
